@@ -9,4 +9,6 @@ namespace Gui {
 
 	void Init();
 	void Clean();
+
+	void RecordDraw(VkCommandBuffer commandBuffer);
 }

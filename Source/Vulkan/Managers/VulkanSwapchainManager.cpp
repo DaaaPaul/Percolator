@@ -131,7 +131,7 @@ namespace VulkanSwapchainManager {
 	void Init() {
 		assert(gSwapchain == VK_NULL_HANDLE);
 
-		assert(Recreate() && "Cannot initialize swapchain with zero extent");
+		assert(Recreate() && "Failed to create swapchain");
 	}
 
 	void Clean() {

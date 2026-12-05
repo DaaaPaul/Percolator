@@ -6,7 +6,6 @@
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
 #include "Backend/GuiDescriptorPool.h"
 #include "Utility/VulkanUtil.h"
-#include "Utility/GeneralUtil.h"
 
 namespace Gui {
 	ImGui_ImplVulkan_InitInfo gVulkanInitInfo{};
@@ -55,21 +54,6 @@ namespace Gui {
 		ImGui_ImplVulkan_Init(&gVulkanInitInfo);
 	}
 
-	DEFINE_CALLED(RecordFrame)
-
-	RecordFrameCalled RecordFrame() {
-		ImGui_ImplVulkan_NewFrame();
-		ImGui_ImplGlfw_NewFrame();
-
-		ImGui::NewFrame();
-
-		ImGui::ShowDemoWindow();
-
-		ImGui::Render();
-
-		return {};
-	}
-
 	void Init() {
 		InitImGuiContext();
 		InitImGuiIOContext();
@@ -80,5 +64,19 @@ namespace Gui {
 		ImGui_ImplVulkan_Shutdown();
 		ImGui_ImplGlfw_Shutdown();
 		ImGui::DestroyContext();
+	}
+
+	void RecordDraw(VkCommandBuffer commandBuffer) {
+		ImGui_ImplVulkan_NewFrame();
+		ImGui_ImplGlfw_NewFrame();
+
+		ImGui::NewFrame();
+
+		ImGui::ShowDemoWindow();
+
+		ImGui::Render();
+
+		ImDrawData* pDrawData = ImGui::GetDrawData();
+		ImGui_ImplVulkan_RenderDrawData(pDrawData, commandBuffer);
 	}
 }

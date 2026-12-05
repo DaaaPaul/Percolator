@@ -8,8 +8,11 @@
 #include "Gui/Backend/GuiDescriptorPool.h"
 #include "Gui/Backend/GuiCommandBuffer.h"
 #include "Gui/Gui.h"
+#include "Engine/Engine.h"
+#include "Engine/EngineSync.h"
 
 int main() {
+	// Backend
     GlfwWindowManager::InitCalled initGlfwWindowCalled = GlfwWindowManager::Init();
 	VulkanInstanceManager::Init();
 	VulkanSurfaceManager::Init(initGlfwWindowCalled);
@@ -17,9 +20,20 @@ int main() {
 	VulkanDeviceManager::Init();
 	VulkanSwapchainManager::Init();
 
+	// Gui
 	GuiDescriptorPool::Init();
 	GuiCommandBuffer::Init();
 	Gui::Init();
+
+	// Engine
+	EngineSync::Init();
+	Engine::Init();
+
+	Engine::Run();
+
+	// Cleanup
+	Engine::Clean();
+	EngineSync::Clean();
 
 	Gui::Clean();
 	GuiCommandBuffer::Clean();

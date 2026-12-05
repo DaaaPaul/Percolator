@@ -37,6 +37,9 @@ set(PERCOLATOR_SOURCE
 
     Source/main.cpp
 
+	Source/Engine/Engine.cpp
+	Source/Engine/Engine.h
+
 	Source/Gui/Gui.cpp
 	Source/Gui/Gui.h
 	Source/Gui/Backend/GuiDescriptorPool.cpp
