@@ -4,10 +4,8 @@
 #include <vector>
 
 namespace EngineSync {
-	constexpr uint32_t gMAX_FRAMES_IN_FLIGHT = 2;
-
 	extern std::vector<VkFence> gPreviousCmdsDoneFences;
-	extern std::vector<VkSemaphore> gImageReturnedSemaphore;
+	extern std::vector<VkSemaphore> gImageIdleSemaphores;
 	extern std::vector<VkSemaphore> gCmdsDoneSemaphores;
 
 	void Init();

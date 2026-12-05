@@ -1,11 +1,12 @@
 #include "EngineSync.h"
 #include "Vulkan/Managers/VulkanDeviceManager.h"
 #include "Utility/VulkanUtil.h"
+#include "EngineFramesInFlight.h"
 
 namespace EngineSync {
-	std::vector<VkFence> gPreviousCmdsDoneFences(gMAX_FRAMES_IN_FLIGHT);
-	std::vector<VkSemaphore> gImageReturnedSemaphore(gMAX_FRAMES_IN_FLIGHT);
-	std::vector<VkSemaphore> gCmdsDoneSemaphores(gMAX_FRAMES_IN_FLIGHT);
+	std::vector<VkFence> gPreviousCmdsDoneFences(EngineFramesInFlight::gMAX_FRAMES_IN_FLIGHT);
+	std::vector<VkSemaphore> gImageIdleSemaphores(EngineFramesInFlight::gMAX_FRAMES_IN_FLIGHT);
+	std::vector<VkSemaphore> gCmdsDoneSemaphores(EngineFramesInFlight::gMAX_FRAMES_IN_FLIGHT);
 
 	static void InitFences() {
 		VkFenceCreateInfo fenceCreate{
@@ -23,7 +24,7 @@ namespace EngineSync {
 			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
 		};
 
-		for(VkSemaphore& semaphore : gImageReturnedSemaphore) {
+		for(VkSemaphore& semaphore : gImageIdleSemaphores) {
 			VK_CHECK(vkCreateSemaphore(gDevice, &semaphoreCreate, nullptr, &semaphore))
 		}
 		for(VkSemaphore& semaphore : gCmdsDoneSemaphores) {
@@ -40,7 +41,7 @@ namespace EngineSync {
 		for(VkFence fence : gPreviousCmdsDoneFences) {
 			vkDestroyFence(gDevice, fence, nullptr);
 		}
-		for(VkSemaphore semaphore : gImageReturnedSemaphore) {
+		for(VkSemaphore semaphore : gImageIdleSemaphores) {
 			vkDestroySemaphore(gDevice, semaphore, nullptr);
 		}
 		for(VkSemaphore semaphore : gCmdsDoneSemaphores) {

@@ -1,11 +1,12 @@
-#include "GuiCommandBuffer.h"
+#include "EngineCommandBuffers.h"
 #include "Vulkan/Managers/VulkanPhysicalDeviceManager.h"
 #include "Vulkan/Managers/VulkanDeviceManager.h"
 #include "Utility/VulkanUtil.h"
+#include "EngineFramesInFlight.h"
 
-namespace GuiCommandBuffer {
+namespace EngineCommandBuffers {
 	VkCommandPool gCommandPool = VK_NULL_HANDLE;
-	VkCommandBuffer gCommandBuffer = VK_NULL_HANDLE;
+	std::vector<VkCommandBuffer> gCommandBuffers(EngineFramesInFlight::gMAX_FRAMES_IN_FLIGHT);
 
 	static void InitCommandPool() {
 		VkCommandPoolCreateInfo commandPoolCreate{
@@ -17,24 +18,24 @@ namespace GuiCommandBuffer {
 		VK_CHECK(vkCreateCommandPool(gDevice, &commandPoolCreate, nullptr, &gCommandPool))
 	}
 
-	static void InitCommandBuffer() {
+	static void InitCommandBuffers() {
 		VkCommandBufferAllocateInfo commandBufferCreate{
 			.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,
 			.commandPool = gCommandPool,
 			.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY,
-			.commandBufferCount = gCOMMAND_BUFFER_COUNT
+			.commandBufferCount = EngineFramesInFlight::gMAX_FRAMES_IN_FLIGHT
 		};
 
-		VK_CHECK(vkAllocateCommandBuffers(gDevice, &commandBufferCreate, &gCommandBuffer))
+		VK_CHECK(vkAllocateCommandBuffers(gDevice, &commandBufferCreate, gCommandBuffers.data()))
 	}
 
 	void Init() {
 		InitCommandPool();
-		InitCommandBuffer();
+		InitCommandBuffers();
 	}
 
 	void Clean() {
-		vkFreeCommandBuffers(gDevice, gCommandPool, gCOMMAND_BUFFER_COUNT, &gCommandBuffer);
+		vkFreeCommandBuffers(gDevice, gCommandPool, EngineFramesInFlight::gMAX_FRAMES_IN_FLIGHT, gCommandBuffers.data());
 		vkDestroyCommandPool(gDevice, gCommandPool, nullptr);
 	}
 }

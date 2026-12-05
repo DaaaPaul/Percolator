@@ -4,7 +4,7 @@
 #include "Vulkan/Managers/VulkanDeviceManager.h"
 #include "Vulkan/Managers/VulkanPhysicalDeviceManager.h"
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
-#include "Backend/GuiDescriptorPool.h"
+#include "GuiDescriptorPool.h"
 #include "Utility/VulkanUtil.h"
 
 namespace Gui {

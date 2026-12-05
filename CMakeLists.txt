@@ -39,13 +39,17 @@ set(PERCOLATOR_SOURCE
 
 	Source/Engine/Engine.cpp
 	Source/Engine/Engine.h
+	Source/Engine/EngineFramesInFlight.cpp
+	Source/Engine/EngineFramesInFlight.h
+	Source/Engine/EngineCommandBuffers.cpp
+	Source/Engine/EngineCommandBuffers.h
+	Source/Engine/EngineSync.cpp
+	Source/Engine/EngineSync.h
 
 	Source/Gui/Gui.cpp
 	Source/Gui/Gui.h
-	Source/Gui/Backend/GuiDescriptorPool.cpp
-	Source/Gui/Backend/GuiDescriptorPool.h
-	Source/Gui/Backend/GuiCommandBuffer.cpp
-	Source/Gui/Backend/GuiCommandBuffer.h
+	Source/Gui/GuiDescriptorPool.cpp
+	Source/Gui/GuiDescriptorPool.h
 
 	Source/Vulkan/Managers/VulkanInstanceManager.cpp
 	Source/Vulkan/Managers/VulkanInstanceManager.h

@@ -3,28 +3,63 @@
 #include "Vulkan/Managers/VulkanDeviceManager.h"
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
 #include "Glfw/Managers/GlfwWindowManager.h"
+#include "EngineSync.h"
+#include "EngineCommandBuffers.h"
+#include "EngineFramesInFlight.h"
+#include "Gui/Gui.h"
+
+#define RENDER_USINGS \
+	using namespace EngineSync; \
+	using namespace EngineCommandBuffers; \
+	using namespace EngineFramesInFlight; \
+	using VulkanSwapchainManager::gSwapchain;
 
 namespace Engine {
-	VkFence gFence = VK_NULL_HANDLE;
+	static void Render() {
+		RENDER_USINGS
 
-	static void InitFence() {
-		VkFenceCreateInfo fenceCreate{
-			.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO,
-			.flags = VK_FENCE_CREATE_SIGNALED_BIT
+		VK_CHECK(vkWaitForFences(gDevice, 1, &gPreviousCmdsDoneFences[gFrameInFlightIndex], VK_TRUE, UINT64_MAX))
+
+		uint32_t nextImageIndex = UINT32_MAX;
+		VkResult acquireResult = vkAcquireNextImageKHR(gDevice, gSwapchain, UINT64_MAX, gImageIdleSemaphores[gFrameInFlightIndex], VK_NULL_HANDLE, &nextImageIndex);
+
+		Gui::RecordDraw(gCommandBuffers[gFrameInFlightIndex]);
+
+		VkSemaphoreSubmitInfo waitSemaphoreInfo{
+			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
+			.semaphore = gImageIdleSemaphores[gFrameInFlightIndex],
+			.stageMask = VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT
+		};
+		VkCommandBufferSubmitInfo cmdsInfo{
+			.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO,
+			.commandBuffer = gCommandBuffers[gFrameInFlightIndex]
+		};
+		VkSemaphoreSubmitInfo signalSemaphoreInfo{
+			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
+			.semaphore = gCmdsDoneSemaphores[gFrameInFlightIndex],
+			.stageMask = VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT
+		};
+		VkSubmitInfo2 submitInfo{
+			.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO_2,
+			.waitSemaphoreInfoCount = 1,
+			.pWaitSemaphoreInfos = &waitSemaphoreInfo,
+			.commandBufferInfoCount = 1,
+			.pCommandBufferInfos = &cmdsInfo,
+			.signalSemaphoreInfoCount = 1,
+			.pSignalSemaphoreInfos = &signalSemaphoreInfo
 		};
 
-		VK_CHECK(vkCreateFence(gDevice, &fenceCreate, nullptr, &gFence));
-	}
-
-	void Init() {
-		InitFence();
-	}
-
-	static void Render() {
-		uint32_t acquiredImageIndex = UINT32_MAX;
-		VK_CHECK(vkAcquireNextImageKHR(gDevice, VulkanSwapchainManager::gSwapchain, UINT64_MAX, VK_NULL_HANDLE, gFence, &acquiredImageIndex));
-
-
+		VkResult queueSubmitResult = vkQueueSubmit2(VulkanDeviceManager::gGraphicsQueue, 1, &submitInfo, gPreviousCmdsDoneFences[gFrameInFlightIndex]);
+		
+		VkPresentInfoKHR presentInfo{
+			.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR,
+			.waitSemaphoreCount = 1,
+			.pWaitSemaphores = &gCmdsDoneSemaphores[gFrameInFlightIndex],
+			.swapchainCount = 1,
+			.pSwapchains = &VulkanSwapchainManager::gSwapchain,
+			.pImageIndices = &nextImageIndex
+		};
+		VkResult queuePresentResult = vkQueuePresentKHR(VulkanDeviceManager::gGraphicsQueue, &presentInfo);
 	}
 
 	static void RunLoopGlfwProcessKeys() {
@@ -38,13 +73,10 @@ namespace Engine {
 			glfwPollEvents();
 			RunLoopGlfwProcessKeys();
 
-			//Render();
+			Render();
+			EngineFramesInFlight::IncrementFrameInFlightIndex();
 		}
 
 		VK_CHECK(vkDeviceWaitIdle(gDevice));
-	}
-
-	void Clean() {
-		vkDestroyFence(gDevice, gFence, nullptr);
 	}
 }
