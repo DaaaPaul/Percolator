@@ -10,5 +10,5 @@ namespace Gui {
 	void Init();
 	void Clean();
 
-	void RecordDraw(VkCommandBuffer commandBuffer);
+	void RecordDraw(VkCommandBuffer commandBuffer, uint32_t imageIndex);
 }

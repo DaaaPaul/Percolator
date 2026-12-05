@@ -45,7 +45,6 @@ namespace Gui {
 				.sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO,
 				.colorAttachmentCount = 1,
 				.pColorAttachmentFormats = &VulkanSwapchainManager::gIMAGE_FORMAT,
-				.depthAttachmentFormat = VK_FORMAT_D32_SFLOAT
 			}
 		};
 		gVulkanInitInfo.UseDynamicRendering = true;
@@ -66,7 +65,7 @@ namespace Gui {
 		ImGui::DestroyContext();
 	}
 
-	void RecordDraw(VkCommandBuffer commandBuffer) {
+	static ImDrawData* WriteImGuiData() {
 		ImGui_ImplVulkan_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 
@@ -77,6 +76,41 @@ namespace Gui {
 		ImGui::Render();
 
 		ImDrawData* pDrawData = ImGui::GetDrawData();
+		return pDrawData;
+	}
+
+	void RecordDraw(VkCommandBuffer commandBuffer, uint32_t imageIndex) {
+		WriteImGuiData();
+
+		vkResetCommandBuffer(commandBuffer, VK_NO_FLAGS);
+
+		VkCommandBufferBeginInfo beginInfo{
+			.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
+			.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT
+		};
+		vkBeginCommandBuffer(commandBuffer, &beginInfo);
+
+		VkRenderingAttachmentInfo imageAttachment{
+			.sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO,
+			.imageView = VulkanSwapchainManager::gImageViews[imageIndex],
+			.imageLayout = VK_IMAGE_LAYOUT_GENERAL,
+			.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR,
+			.storeOp = VK_ATTACHMENT_STORE_OP_STORE,
+			.clearValue = VkClearValue{VkClearColorValue{0.2f, 0.2f, 0.2f, 1.0f}}
+		};
+		VkRenderingInfo renderingInfo{
+			.sType = VK_STRUCTURE_TYPE_RENDERING_INFO,
+			.renderArea = VkRect2D{VkOffset2D{0, 0}, VulkanSwapchainManager::gImageExtent},
+			.layerCount = 1,
+			.colorAttachmentCount = 1,
+			.pColorAttachments = &imageAttachment
+		};
+		vkCmdBeginRendering(commandBuffer, &renderingInfo);
+
+		ImDrawData* pDrawData = WriteImGuiData();
 		ImGui_ImplVulkan_RenderDrawData(pDrawData, commandBuffer);
+
+		vkCmdEndRendering(commandBuffer);
+		vkEndCommandBuffer(commandBuffer);
 	}
 }

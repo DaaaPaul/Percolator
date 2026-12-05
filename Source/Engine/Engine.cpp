@@ -19,14 +19,15 @@ namespace Engine {
 		RENDER_USINGS
 
 		VK_CHECK(vkWaitForFences(gDevice, 1, &gPreviousCmdsDoneFences[gFrameInFlightIndex], VK_TRUE, UINT64_MAX))
+		vkResetFences(gDevice, 1, &gPreviousCmdsDoneFences[gFrameInFlightIndex]);
 
 		uint32_t nextImageIndex = UINT32_MAX;
 		VkResult acquireResult = vkAcquireNextImageKHR(gDevice, gSwapchain, UINT64_MAX, gImageIdleSemaphores[gFrameInFlightIndex], VK_NULL_HANDLE, &nextImageIndex);
 
-		Gui::RecordDraw(gCommandBuffers[gFrameInFlightIndex]);
+		Gui::RecordDraw(gCommandBuffers[gFrameInFlightIndex], nextImageIndex);
 
 		VkSemaphoreSubmitInfo waitSemaphoreInfo{
-			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
+			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO,
 			.semaphore = gImageIdleSemaphores[gFrameInFlightIndex],
 			.stageMask = VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT
 		};
@@ -35,7 +36,7 @@ namespace Engine {
 			.commandBuffer = gCommandBuffers[gFrameInFlightIndex]
 		};
 		VkSemaphoreSubmitInfo signalSemaphoreInfo{
-			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
+			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO,
 			.semaphore = gCmdsDoneSemaphores[gFrameInFlightIndex],
 			.stageMask = VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT
 		};
