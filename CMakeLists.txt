@@ -14,6 +14,7 @@ if(APPLE)
     find_library(COCOA Cocoa)
     find_library(IOKIT IOKit)
     find_library(CORE_FOUNDATION CoreFoundation)
+    find_library(QUARTZ_CORE QuartzCore)
 endif()
 
 add_executable(Percolator)
@@ -83,6 +84,7 @@ target_link_libraries(Percolator PRIVATE
     $<$<PLATFORM_ID:Darwin>:${COCOA}>
     $<$<PLATFORM_ID:Darwin>:${IOKIT}>
     $<$<PLATFORM_ID:Darwin>:${CORE_FOUNDATION}>
+    $<$<PLATFORM_ID:Darwin>:${QUARTZ_CORE}>
 )
 target_include_directories(Percolator PRIVATE
     ${GLFW3_INCLUDE_DIR}
