@@ -6,10 +6,10 @@ project(Percolator)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CXX_STANDARD_REQUIRED ON)
-set(CMAKE_MODULE_PATH CMake)
+set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/CMake)
 
 find_package(Vulkan REQUIRED)
-find_package(GLFW3 REQUIRED)
+find_package(GLFW3 MODULE REQUIRED)
 if(APPLE)
     find_library(COCOA Cocoa)
     find_library(IOKIT IOKit)
