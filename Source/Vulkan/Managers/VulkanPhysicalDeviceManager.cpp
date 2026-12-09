@@ -141,6 +141,11 @@ namespace VulkanPhysicalDeviceManager {
 				hasRequiredQueues = true;
 			}
 
+			std::cout << "apiVersionEnough: " << apiVersionEnough << '\n';
+			std::cout << "hasRequiredExtensions: " << hasRequiredExtensions << '\n';
+			std::cout << "hasRequiredFeatures: " << hasRequiredFeatures << '\n';
+			std::cout << "hasRequiredQueues: " << hasRequiredQueues << '\n';
+
 			if(apiVersionEnough && 
 			    hasRequiredExtensions &&
 			    hasRequiredFeatures &&
