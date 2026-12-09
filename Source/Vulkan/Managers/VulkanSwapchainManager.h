@@ -15,7 +15,8 @@ namespace VulkanSwapchainManager {
 	constexpr VkColorSpaceKHR gIMAGE_COLORSPACE = VK_COLORSPACE_SRGB_NONLINEAR_KHR;
 	#ifdef _WIN32
 	constexpr VkPresentModeKHR gPRESENT_MODE = VK_PRESENT_MODE_MAILBOX_KHR;
-	#elif
+	#endif
+	#ifdef __APPLE__
 	constexpr VkPresentModeKHR gPRESENT_MODE = VK_PRESENT_MODE_FIFO_KHR;
 	#endif
 	constexpr uint32_t gIMAGE_COUNT = 3;
