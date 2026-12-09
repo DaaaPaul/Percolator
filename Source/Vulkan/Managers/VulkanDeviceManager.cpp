@@ -30,8 +30,10 @@ namespace VulkanDeviceManager {
 			VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME,
 			VK_KHR_SPIRV_1_4_EXTENSION_NAME,
 			VK_EXT_HOST_IMAGE_COPY_EXTENSION_NAME,
+			VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME,
+			#ifdef _WIN32
 			VK_KHR_UNIFIED_IMAGE_LAYOUTS_EXTENSION_NAME,
-			VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME
+			#endif
 		};
 
 		uint32_t extensionCount{};
@@ -65,7 +67,10 @@ namespace VulkanDeviceManager {
 		features.get<vk::PhysicalDeviceDynamicRenderingFeatures>().dynamicRendering = VK_TRUE;
 		features.get<vk::PhysicalDeviceExtendedDynamicState2FeaturesEXT>().extendedDynamicState2 = VK_TRUE;
 		features.get<vk::PhysicalDeviceHostImageCopyFeaturesEXT>().hostImageCopy = VK_TRUE;
+
+		#ifdef _WIN32
 		features.get<vk::PhysicalDeviceUnifiedImageLayoutsFeaturesKHR>().unifiedImageLayouts = VK_TRUE;
+		#endif
 
 		VkDeviceCreateInfo createInfo{
 			.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
