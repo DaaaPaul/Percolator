@@ -67,8 +67,10 @@ namespace VulkanPhysicalDeviceManager {
 				VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME,
 				VK_KHR_SPIRV_1_4_EXTENSION_NAME,
 				VK_EXT_HOST_IMAGE_COPY_EXTENSION_NAME,
+				VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME,
+				#ifdef _WIN32
 				VK_KHR_UNIFIED_IMAGE_LAYOUTS_EXTENSION_NAME,
-				VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME
+				#endif
 			};
 
 			for(const char* requiredExtension : requiredExtensions) {
@@ -120,8 +122,10 @@ namespace VulkanPhysicalDeviceManager {
 						  features.get<vk::PhysicalDeviceSynchronization2Features>().synchronization2 &&
 						  features.get<vk::PhysicalDeviceDynamicRenderingFeatures>().dynamicRendering &&
 						  features.get<vk::PhysicalDeviceExtendedDynamicState2FeaturesEXT>().extendedDynamicState2 &&
-						  features.get<vk::PhysicalDeviceHostImageCopyFeaturesEXT>().hostImageCopy &&
-						  features.get<vk::PhysicalDeviceUnifiedImageLayoutsFeaturesKHR>().unifiedImageLayouts;
+						  features.get<vk::PhysicalDeviceHostImageCopyFeaturesEXT>().hostImageCopy;
+			#ifdef _WIN32
+			hasAll = hasAll && features.get<vk::PhysicalDeviceUnifiedImageLayoutsFeaturesKHR>().unifiedImageLayouts;
+			#endif
 
 			if(hasAll) {
 				hasRequiredFeatures = true;
