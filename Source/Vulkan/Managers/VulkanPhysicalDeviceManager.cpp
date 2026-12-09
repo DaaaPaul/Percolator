@@ -104,6 +104,16 @@ namespace VulkanPhysicalDeviceManager {
 							   vk::PhysicalDeviceUnifiedImageLayoutsFeaturesKHR> features{};
 			vkGetPhysicalDeviceFeatures2(option, &*features.get<vk::PhysicalDeviceFeatures2>());
 
+			std::cout << "samplerAnisotropy: " << features.get<vk::PhysicalDeviceFeatures2>().features.samplerAnisotropy << '\n';
+			std::cout << "textureCompressionBC: " << features.get<vk::PhysicalDeviceFeatures2>().features.textureCompressionBC << '\n';
+			std::cout << "bufferDeviceAddress: " << features.get<vk::PhysicalDeviceBufferDeviceAddressFeatures>().bufferDeviceAddress << '\n';
+			std::cout << "timelineSemaphore: " << features.get<vk::PhysicalDeviceTimelineSemaphoreFeatures>().timelineSemaphore << '\n';
+			std::cout << "synchronization2: " << features.get<vk::PhysicalDeviceSynchronization2Features>().synchronization2 << '\n';
+			std::cout << "dynamicRendering: " << features.get<vk::PhysicalDeviceDynamicRenderingFeatures>().dynamicRendering << '\n';
+			std::cout << "extendedDynamicState2: " << features.get<vk::PhysicalDeviceExtendedDynamicState2FeaturesEXT>().extendedDynamicState2 << '\n';
+			std::cout << "hostImageCopy: " << features.get<vk::PhysicalDeviceHostImageCopyFeaturesEXT>().hostImageCopy << '\n';
+			std::cout << "unifiedImageLayouts: " << features.get<vk::PhysicalDeviceUnifiedImageLayoutsFeaturesKHR>().unifiedImageLayouts << '\n';
+
 			bool hasAll = features.get<vk::PhysicalDeviceFeatures2>().features.samplerAnisotropy && features.get<vk::PhysicalDeviceFeatures2>().features.textureCompressionBC &&
 						  features.get<vk::PhysicalDeviceBufferDeviceAddressFeatures>().bufferDeviceAddress &&
 						  features.get<vk::PhysicalDeviceTimelineSemaphoreFeatures>().timelineSemaphore &&
