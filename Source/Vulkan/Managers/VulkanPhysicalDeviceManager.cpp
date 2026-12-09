@@ -82,6 +82,8 @@ namespace VulkanPhysicalDeviceManager {
 				}
 
 				if(!foundThis) {
+					std::cout << "Did not find extension " << requiredExtension << "!\n"; 
+
 					foundAllExtensions = false;
 					break;
 				}
