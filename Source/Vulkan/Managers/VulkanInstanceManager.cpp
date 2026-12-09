@@ -10,9 +10,7 @@ namespace VulkanInstanceManager {
 	VkInstance gInstance = VK_NULL_HANDLE;
 	VkDebugUtilsMessengerEXT gDebugMessenger = VK_NULL_HANDLE;
 
-	DEFINE_CALLED(InitInstance)
-
-	static InitInstanceCalled InitInstance() {
+	static void InitInstance() {
 		const std::vector<const char*> INSTANCE_LAYERS{ "VK_LAYER_KHRONOS_validation" };
 
 		{
@@ -101,8 +99,6 @@ namespace VulkanInstanceManager {
 		};
 
 		VK_CHECK(vkCreateInstance(&CREATE_INFO, nullptr, &gInstance))
-
-		return {};
 	}
 
     static VKAPI_ATTR VkBool32 VKAPI_CALL DebugMessengerCallback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity, VkDebugUtilsMessageTypeFlagsEXT messageTypes, const VkDebugUtilsMessengerCallbackDataEXT* pCALLBACK_DATA, void* pUserData) {
@@ -111,7 +107,7 @@ namespace VulkanInstanceManager {
         return {};
     }
 
-	static void InitDebugMessenger(InitInstanceCalled initInstanceCalled) {
+	static void InitDebugMessenger() {
 		constexpr VkDebugUtilsMessengerCreateInfoEXT CREATE_INFO{
 			.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT,
 			.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
@@ -124,7 +120,8 @@ namespace VulkanInstanceManager {
 	}
 
 	void Init() {
-		InitDebugMessenger(InitInstance());
+		InitInstance();
+		InitDebugMessenger();
 	}
 
 	void Clean() {
