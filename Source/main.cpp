@@ -5,8 +5,8 @@
 #include "Vulkan/Managers/VulkanPhysicalDeviceManager.h"
 #include "Vulkan/Managers/VulkanDeviceManager.h"
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
-#include "Gui/GuiDescriptorPool.h"
-#include "Gui/Gui.h"
+#include "Gui/Managers/ImGuiDescriptorPoolManager.h"
+#include "Gui/Managers/ImGuiManager.h"
 #include "Engine/Engine.h"
 #include "Engine/EngineSync.h"
 #include "Engine/EngineCommandBuffers.h"
@@ -21,8 +21,8 @@ int main() {
 	VulkanSwapchainManager::Init();
 
 	// Gui
-	GuiDescriptorPool::Init();
-	Gui::Init();
+	ImGuiDescriptorPoolManager::Init();
+	ImGuiManager::Init();
 
 	// Engine
 	EngineSync::Init();
@@ -34,8 +34,8 @@ int main() {
 	EngineCommandBuffers::Clean();
 	EngineSync::Clean();
 
-	Gui::Clean();
-	GuiDescriptorPool::Clean();
+	ImGuiManager::Clean();
+	ImGuiDescriptorPoolManager::Clean();
 
 	VulkanSwapchainManager::Clean();
 	VulkanDeviceManager::Clean();

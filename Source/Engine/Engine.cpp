@@ -6,7 +6,7 @@
 #include "EngineSync.h"
 #include "EngineCommandBuffers.h"
 #include "EngineFramesInFlight.h"
-#include "Gui/Gui.h"
+#include "Gui/DrawGui.h"
 
 #define RENDER_USINGS \
 	using namespace EngineSync; \
@@ -24,7 +24,7 @@ namespace Engine {
 		uint32_t nextImageIndex = UINT32_MAX;
 		VkResult acquireResult = vkAcquireNextImageKHR(gDevice, gSwapchain, UINT64_MAX, gImageIdleSemaphores[gFrameInFlightIndex], VK_NULL_HANDLE, &nextImageIndex);
 
-		Gui::RecordDraw(gCommandBuffers[gFrameInFlightIndex], nextImageIndex);
+		DrawGui::RecordDraw(gCommandBuffers[gFrameInFlightIndex], nextImageIndex);
 
 		VkSemaphoreSubmitInfo waitSemaphoreInfo{
 			.sType = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO,

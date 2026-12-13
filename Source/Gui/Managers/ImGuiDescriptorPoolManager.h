@@ -2,7 +2,7 @@
 
 #include <vulkan/vulkan.h>
 
-namespace GuiDescriptorPool {
+namespace ImGuiDescriptorPoolManager {
 	extern VkDescriptorPool gDescriptorPool;
 
 	void Init();

@@ -10,6 +10,8 @@ set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/CMake)
 
 find_package(Vulkan REQUIRED)
 find_package(GLFW3 MODULE REQUIRED)
+find_package(CURL REQUIRED)
+find_package(jsoncpp REQUIRED)
 if(APPLE)
     find_library(COCOA Cocoa)
     find_library(IOKIT IOKit)
@@ -47,10 +49,12 @@ set(PERCOLATOR_SOURCE
 	Source/Engine/EngineSync.cpp
 	Source/Engine/EngineSync.h
 
-	Source/Gui/Gui.cpp
-	Source/Gui/Gui.h
-	Source/Gui/GuiDescriptorPool.cpp
-	Source/Gui/GuiDescriptorPool.h
+	Source/Gui/Managers/ImGuiManager.cpp
+	Source/Gui/Managers/ImGuiManager.h
+	Source/Gui/Managers/ImGuiDescriptorPoolManager.cpp
+	Source/Gui/Managers/ImGuiDescriptorPoolManager.h
+	Source/Gui/DrawGui.cpp
+	Source/Gui/DrawGui.h
 
 	Source/Vulkan/Managers/VulkanInstanceManager.cpp
 	Source/Vulkan/Managers/VulkanInstanceManager.h
@@ -66,7 +70,11 @@ set(PERCOLATOR_SOURCE
 	Source/Glfw/Managers/GlfwWindowManager.cpp
 	Source/Glfw/Managers/GlfwWindowManager.h
 
+	Source/Utility/CurlUtil.cpp
+	Source/Utility/CurlUtil.h
 	Source/Utility/GeneralUtil.h
+	Source/Utility/JsonUtil.cpp
+	Source/Utility/JsonUtil.h
 	Source/Utility/VulkanUtil.h
 
 	CMake/FindGLFW3.cmake
@@ -80,6 +88,8 @@ target_sources(Percolator PRIVATE
 )
 target_link_libraries(Percolator PRIVATE
     ${GLFW3_LIBRARY}
+	${CURL_LIBRARIES}
+	jsoncpp_lib
     Vulkan::Vulkan
     $<$<PLATFORM_ID:Darwin>:${COCOA}>
     $<$<PLATFORM_ID:Darwin>:${IOKIT}>
@@ -88,6 +98,7 @@ target_link_libraries(Percolator PRIVATE
 )
 target_include_directories(Percolator PRIVATE
     ${GLFW3_INCLUDE_DIR}
+	${CURL_INCLUDE_DIRS}
 	Source
 	Vendor
 )

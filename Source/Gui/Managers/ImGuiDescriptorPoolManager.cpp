@@ -1,10 +1,10 @@
 #include <vulkan/vulkan.h>
 #include <vector>
-#include "GuiDescriptorPool.h"
+#include "ImGuiDescriptorPoolManager.h"
 #include "Utility/VulkanUtil.h"
 #include "Vulkan/Managers/VulkanDeviceManager.h"
 
-namespace GuiDescriptorPool {
+namespace ImGuiDescriptorPoolManager {
 	VkDescriptorPool gDescriptorPool = VK_NULL_HANDLE;
 
 	void Init() {
