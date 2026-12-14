@@ -6,6 +6,6 @@
 namespace VulkanSurfaceManager {
 	extern VkSurfaceKHR gSurface;
 
-	void Init(GlfwWindowManager::InitCalled initGlfwWindowCalled);
+	void Init();
 	void Clean();
 }

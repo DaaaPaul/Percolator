@@ -7,7 +7,7 @@
 namespace VulkanSurfaceManager {
 	VkSurfaceKHR gSurface = VK_NULL_HANDLE;
 
-	void Init(GlfwWindowManager::InitCalled initGlfwWindowCalled) {
+	void Init() {
 		VK_CHECK(glfwCreateWindowSurface(VulkanInstanceManager::gInstance, GlfwWindowManager::gGlfwWindow, nullptr, &gSurface))
 	}
 

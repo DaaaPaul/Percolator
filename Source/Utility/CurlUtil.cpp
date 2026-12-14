@@ -6,7 +6,7 @@ namespace CurlUtil {
 	CURL* pCurlHandle = nullptr;
 	std::string dataBuffer;
 
-	static size_t CurlCallback(char* pFetched, size_t size, size_t dataSize, void *pData) {
+	static size_t CurlCallback(char* pFetched, size_t size, size_t dataSize, void* pData) {
 		reinterpret_cast<std::string*>(pData)->append(pFetched, size * dataSize);
 
 		return size * dataSize;

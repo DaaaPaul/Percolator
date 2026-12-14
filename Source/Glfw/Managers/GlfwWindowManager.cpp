@@ -14,7 +14,7 @@ namespace GlfwWindowManager {
 	
 	}
 
-	InitCalled Init() {
+	void Init() {
 		InitGlfwState();
 
 		gGlfwWindow = glfwCreateWindow(gWINDOW_WIDTH, gWINDOW_HEIGHT, "Percolator", nullptr, nullptr);
@@ -23,8 +23,6 @@ namespace GlfwWindowManager {
 		}
 
 		SetGlfwCallbacks();
-
-		return {};
 	}
 
 	void Clean() {

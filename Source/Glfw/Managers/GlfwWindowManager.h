@@ -8,8 +8,6 @@ namespace GlfwWindowManager {
 	constexpr int gWINDOW_WIDTH = 800;
 	constexpr int gWINDOW_HEIGHT = 600;
 
-	DEFINE_CALLED(Init);
-
-	InitCalled Init();
+	void Init();
 	void Clean();
 }

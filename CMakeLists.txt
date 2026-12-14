@@ -40,6 +40,9 @@ set(PERCOLATOR_SOURCE
 
     Source/main.cpp
 
+	Source/Analysis/Analysis.cpp
+	Source/Analysis/Analysis.h
+
 	Source/Engine/Engine.cpp
 	Source/Engine/Engine.h
 	Source/Engine/EngineFramesInFlight.cpp
@@ -72,6 +75,10 @@ set(PERCOLATOR_SOURCE
 
 	Source/Utility/CurlUtil.cpp
 	Source/Utility/CurlUtil.h
+	Source/Utility/FileWriteUtil.cpp
+	Source/Utility/FileWriteUtil.h
+	Source/Utility/FileReadUtil.cpp
+	Source/Utility/FileReadUtil.h
 	Source/Utility/GeneralUtil.h
 	Source/Utility/JsonUtil.cpp
 	Source/Utility/JsonUtil.h

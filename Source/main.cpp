@@ -10,12 +10,15 @@
 #include "Engine/Engine.h"
 #include "Engine/EngineSync.h"
 #include "Engine/EngineCommandBuffers.h"
+#include "Analysis/Analysis.h"
+#include "Utility/FileWriteUtil.h"
+#include "Utility/FileReadUtil.h"
 
 int main() {
 	// Backend
-    GlfwWindowManager::InitCalled initGlfwWindowCalled = GlfwWindowManager::Init();
+    GlfwWindowManager::Init();
 	VulkanInstanceManager::Init();
-	VulkanSurfaceManager::Init(initGlfwWindowCalled);
+	VulkanSurfaceManager::Init();
 	VulkanPhysicalDeviceManager::Init();
 	VulkanDeviceManager::Init();
 	VulkanSwapchainManager::Init();
@@ -27,6 +30,8 @@ int main() {
 	// Engine
 	EngineSync::Init();
 	EngineCommandBuffers::Init();
+
+	Analysis::Analyze();
 
 	Engine::Run();
 
