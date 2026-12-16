@@ -56,6 +56,8 @@ set(PERCOLATOR_SOURCE
 	Source/Gui/Managers/ImGuiManager.h
 	Source/Gui/Managers/ImGuiDescriptorPoolManager.cpp
 	Source/Gui/Managers/ImGuiDescriptorPoolManager.h
+	Source/Gui/DrawGuiTools.cpp
+	Source/Gui/DrawGuiTools.h
 	Source/Gui/DrawGui.cpp
 	Source/Gui/DrawGui.h
 

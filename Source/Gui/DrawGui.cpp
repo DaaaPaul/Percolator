@@ -1,24 +1,54 @@
 #include "DrawGui.h"
 #include "ImGUI/imgui.h"
+#include "ImGUI/imgui_internal.h"
 #include "ImGUI/imgui_impl_glfw.h"
 #include "ImGUI/imgui_impl_vulkan.h"
 #include "Vulkan/Managers/VulkanPhysicalDeviceManager.h"
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
 #include "Utility/VulkanUtil.h"
+#include "DrawGuiTools.h"
+#include <iostream>
+#include <vector>
 
 namespace DrawGui {
+	auto marketCap = [](std::vector<char>* pBuffer) -> void {
+		DrawGuiTools::SeparatorText(14.0f, "Market Capitalization");
+		DrawGuiTools::InputText(13.0f, "Minimum (billions) ", pBuffer->data(), pBuffer->size());
+	};
+	DrawGuiTools::TextBox mcTextBox(marketCap, 128);
+
+	auto stockSymbolList = [](std::vector<char>* pBuffer) -> void {
+		DrawGuiTools::InputTextFill(pBuffer->data(), pBuffer->size());
+	};
+	DrawGuiTools::TextBox ssTextBox(stockSymbolList, 128);
+
 	static ImDrawData* WriteImGuiData() {
 		ImGui_ImplVulkan_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 
 		ImGui::NewFrame();
 
-		ImGui::ShowDemoWindow();
+		ImGui::Begin("Percolator");
+
+		mcTextBox.draw();
+
+		const char* text = mcTextBox.pTextBuffer->data();
+		std::cout << text << '\n';
+
+		ImGui::End();
+
+		ImGui::Begin("Stock Symbols");
+
+		ssTextBox.draw();
+
+		const char* text2 = ssTextBox.pTextBuffer->data();
+		std::cout << text2 << '\n';
+
+		ImGui::End();
 
 		ImGui::Render();
 
-		ImDrawData* pDrawData = ImGui::GetDrawData();
-		return pDrawData;
+		return ImGui::GetDrawData();
 	}
 
 	struct InsertImageMemoryBarrier {
