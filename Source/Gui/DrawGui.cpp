@@ -9,33 +9,46 @@
 #include "DrawGuiTools.h"
 #include <iostream>
 #include <vector>
+#include "Utility/FileWriteUtil.h"
 
 namespace DrawGui {
-	DrawGuiTools::TextBox mcTextBox([](std::vector<char> *const pBuffer) -> void {
-		DrawGuiTools::SeparatorText(14.0f, "Market Capitalization");
-		DrawGuiTools::InputText(13.0f, "Minimum (billions) ", pBuffer->data(), pBuffer->size());
-	}, 128);
+	const std::vector<DrawGuiTools::TextBox> TEXT_BOXES{
+		DrawGuiTools::TextBox([](std::vector<char> *const pBuffer) -> void {
+			ImGui::Begin("Percolator");
 
-	DrawGuiTools::TextBox ssTextBox([](std::vector<char> *const pBuffer) -> void {
-		DrawGuiTools::InputTextFill(pBuffer->data(), pBuffer->size());
-	}, 128,
-	[](std::vector<char> *const pBuffer) -> void {
+			DrawGuiTools::SeparatorText(14.0f, "Market Capitalization");
+			DrawGuiTools::InputText(13.0f, "Minimum (billions) ", pBuffer->data(), pBuffer->size());
 
-	});
+			ImGui::End();
+		}, 128),
+		DrawGuiTools::TextBox([](std::vector<char> *const pBuffer) -> void {
+			ImGui::Begin("Stock Symbols");
 
-	static ImDrawData* WriteImGuiData() {
+			DrawGuiTools::InputTextFill(pBuffer->data(), pBuffer->size());
+
+			ImGui::End();
+		}, 128,
+		[](std::vector<char> *const pBuffer) -> void {
+			std::string bufferContents(pBuffer->data());
+
+			FileWriteUtil::Write("ssTextBox.txt", &bufferContents);
+		})
+	};
+
+	static ImDrawData* UpdateImGuiData() {
 		ImGui_ImplVulkan_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 
 		ImGui::NewFrame();
 
-		ImGui::Begin("Percolator");
-		mcTextBox.draw();
-		ImGui::End();
-
-		ImGui::Begin("Stock Symbols");
-		ssTextBox.draw();
-		ImGui::End();
+		if(glfwWindowShouldClose(GlfwWindowManager::gGlfwWindow)) {
+			for(int i = 0; i < TEXT_BOXES_COUNT; ++i) {
+				TEXT_BOXES[i].end();
+			}
+		}
+		for(int i = 0; i < TEXT_BOXES_COUNT; ++i) {
+			TEXT_BOXES[i].draw();
+		}
 
 		ImGui::Render();
 
@@ -116,7 +129,8 @@ namespace DrawGui {
 		};
 		vkCmdBeginRendering(commandBuffer, &renderingInfo);
 
-		ImDrawData* pDrawData = WriteImGuiData();
+
+		ImDrawData* pDrawData = UpdateImGuiData();
 		ImGui_ImplVulkan_RenderDrawData(pDrawData, commandBuffer);
 
 		vkCmdEndRendering(commandBuffer);

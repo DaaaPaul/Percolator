@@ -7,6 +7,7 @@
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
 #include "Gui/Managers/ImGuiDescriptorPoolManager.h"
 #include "Gui/Managers/ImGuiManager.h"
+#include "Gui/DrawGui.h"
 #include "Engine/Engine.h"
 #include "Engine/EngineSync.h"
 #include "Engine/EngineCommandBuffers.h"

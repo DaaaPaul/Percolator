@@ -1,8 +1,6 @@
 #include "DrawGuiTools.h"
 
 namespace DrawGuiTools {
-	constexpr uint32_t MAX_TEXT_BUFFERS = 15;
-
 	std::vector<std::vector<char>> TextBox::textBuffers(MAX_TEXT_BUFFERS);
 	uint32_t TextBox::textBufferIndex = 0;
 
@@ -23,7 +21,7 @@ namespace DrawGuiTools {
 		drawFunction(pTextBuffer);
 	}
 
-	TextBox::~TextBox() {
+	void TextBox::end() const {
 		if(endFunction) {
 			endFunction(pTextBuffer);
 		}

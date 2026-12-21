@@ -7,6 +7,7 @@
 #include "EngineCommandBuffers.h"
 #include "EngineFramesInFlight.h"
 #include "Gui/DrawGui.h"
+#include <iostream>
 
 #define RENDER_USINGS \
 	using namespace EngineSync; \
@@ -20,10 +21,11 @@ namespace Engine {
 
 		VK_CHECK(vkWaitForFences(gDevice, 1, &gPreviousCmdsDoneFences[gFrameInFlightIndex], VK_TRUE, UINT64_MAX))
 		vkResetFences(gDevice, 1, &gPreviousCmdsDoneFences[gFrameInFlightIndex]);
+		
 
 		uint32_t nextImageIndex = UINT32_MAX;
 		VkResult acquireResult = vkAcquireNextImageKHR(gDevice, gSwapchain, UINT64_MAX, gImageIdleSemaphores[gFrameInFlightIndex], VK_NULL_HANDLE, &nextImageIndex);
-
+		
 		DrawGui::RecordDraw(gCommandBuffers[gFrameInFlightIndex], nextImageIndex);
 
 		VkSemaphoreSubmitInfo waitSemaphoreInfo{

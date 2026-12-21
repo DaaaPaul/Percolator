@@ -6,6 +6,7 @@
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
 #include "ImGuiDescriptorPoolManager.h"
 #include "Utility/VulkanUtil.h"
+#include "../DrawGui.h"
 
 namespace ImGuiManager {
 	ImGui_ImplVulkan_InitInfo gVulkanInitInfo{};
