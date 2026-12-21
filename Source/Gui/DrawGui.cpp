@@ -11,16 +11,17 @@
 #include <vector>
 
 namespace DrawGui {
-	auto marketCap = [](std::vector<char>* pBuffer) -> void {
+	DrawGuiTools::TextBox mcTextBox([](std::vector<char> *const pBuffer) -> void {
 		DrawGuiTools::SeparatorText(14.0f, "Market Capitalization");
 		DrawGuiTools::InputText(13.0f, "Minimum (billions) ", pBuffer->data(), pBuffer->size());
-	};
-	DrawGuiTools::TextBox mcTextBox(marketCap, 128);
+	}, 128);
 
-	auto stockSymbolList = [](std::vector<char>* pBuffer) -> void {
+	DrawGuiTools::TextBox ssTextBox([](std::vector<char> *const pBuffer) -> void {
 		DrawGuiTools::InputTextFill(pBuffer->data(), pBuffer->size());
-	};
-	DrawGuiTools::TextBox ssTextBox(stockSymbolList, 128);
+	}, 128,
+	[](std::vector<char> *const pBuffer) -> void {
+
+	});
 
 	static ImDrawData* WriteImGuiData() {
 		ImGui_ImplVulkan_NewFrame();
@@ -29,21 +30,11 @@ namespace DrawGui {
 		ImGui::NewFrame();
 
 		ImGui::Begin("Percolator");
-
 		mcTextBox.draw();
-
-		const char* text = mcTextBox.pTextBuffer->data();
-		std::cout << text << '\n';
-
 		ImGui::End();
 
 		ImGui::Begin("Stock Symbols");
-
 		ssTextBox.draw();
-
-		const char* text2 = ssTextBox.pTextBuffer->data();
-		std::cout << text2 << '\n';
-
 		ImGui::End();
 
 		ImGui::Render();

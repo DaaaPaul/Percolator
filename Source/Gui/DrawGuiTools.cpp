@@ -6,15 +6,27 @@ namespace DrawGuiTools {
 	std::vector<std::vector<char>> TextBox::textBuffers(MAX_TEXT_BUFFERS);
 	uint32_t TextBox::textBufferIndex = 0;
 
-	TextBox::TextBox(std::function<void(std::vector<char>*)> drawFunction, size_t bufferSize) : 
+	TextBox::TextBox(std::function<void(std::vector<char> *const)> drawFunction, size_t bufferSize, std::function<void(std::vector<char> *const)> endFunction) :
 		pTextBuffer{ &textBuffers[textBufferIndex++] },
-		drawFunction(drawFunction) {
+		drawFunction(drawFunction),
+		endFunction(endFunction) {
 		
 		pTextBuffer->resize(bufferSize);
 	}
 
+	TextBox::TextBox(std::function<void(std::vector<char>*)> drawFunction, size_t bufferSize) : 
+		TextBox(drawFunction, bufferSize, {}) {
+
+	}
+
 	void TextBox::draw() const {
 		drawFunction(pTextBuffer);
+	}
+
+	TextBox::~TextBox() {
+		if(endFunction) {
+			endFunction(pTextBuffer);
+		}
 	}
 
 	void SeparatorText(float fontSize, const char* label) {
