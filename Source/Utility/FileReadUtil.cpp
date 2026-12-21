@@ -15,6 +15,7 @@ namespace FileReadUtil {
 		std::string line;
 		while(std::getline(file, line)) {
 			contents.append(line);
+			contents.append("\n");
 		}
 
 		file.close();

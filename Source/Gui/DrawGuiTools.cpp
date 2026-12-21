@@ -1,19 +1,27 @@
 #include "DrawGuiTools.h"
+#include "Utility/FileReadUtil.h"
+#include <iostream>
 
 namespace DrawGuiTools {
 	std::vector<std::vector<char>> TextBox::textBuffers(MAX_TEXT_BUFFERS);
 	uint32_t TextBox::textBufferIndex = 0;
 
-	TextBox::TextBox(std::function<void(std::vector<char> *const)> drawFunction, size_t bufferSize, std::function<void(std::vector<char> *const)> endFunction) :
+	TextBox::TextBox(const char* loadPath, std::function<void(std::vector<char> *const)> drawFunction, size_t bufferSize, std::function<void(std::vector<char> *const)> endFunction) :
 		pTextBuffer{ &textBuffers[textBufferIndex++] },
 		drawFunction(drawFunction),
 		endFunction(endFunction) {
 		
 		pTextBuffer->resize(bufferSize);
+
+		if(loadPath) {
+			std::string loadedContents = FileReadUtil::Read(loadPath);
+
+			std::strcpy(textBuffers[textBufferIndex - 1].data(), loadedContents.c_str());
+		}
 	}
 
 	TextBox::TextBox(std::function<void(std::vector<char>*)> drawFunction, size_t bufferSize) : 
-		TextBox(drawFunction, bufferSize, {}) {
+		TextBox(nullptr, drawFunction, bufferSize, {}) {
 
 	}
 

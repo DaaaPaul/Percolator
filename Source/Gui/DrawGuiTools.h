@@ -16,7 +16,7 @@ namespace DrawGuiTools {
 		std::function<void(std::vector<char> *const)> drawFunction{};
 		std::function<void(std::vector<char> *const)> endFunction{};
 
-		explicit TextBox(std::function<void(std::vector<char> *const)> drawFunction, size_t bufferSize, std::function<void(std::vector<char> *const)> endFunction);
+		explicit TextBox(const char* loadPath, std::function<void(std::vector<char> *const)> drawFunction, size_t bufferSize, std::function<void(std::vector<char> *const)> endFunction);
 		explicit TextBox(std::function<void(std::vector<char> *const)> drawFunction, size_t bufferSize);
 
 		void draw() const;

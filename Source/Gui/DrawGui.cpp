@@ -21,7 +21,8 @@ namespace DrawGui {
 
 			ImGui::End();
 		}, 128),
-		DrawGuiTools::TextBox([](std::vector<char> *const pBuffer) -> void {
+		DrawGuiTools::TextBox("STOCK_SYMBOLS.txt",
+		[](std::vector<char> *const pBuffer) -> void {
 			ImGui::Begin("Stock Symbols");
 
 			DrawGuiTools::InputTextFill(pBuffer->data(), pBuffer->size());
@@ -29,9 +30,9 @@ namespace DrawGui {
 			ImGui::End();
 		}, 128,
 		[](std::vector<char> *const pBuffer) -> void {
-			std::string bufferContents(pBuffer->data());
+			std::string stockSymbols(pBuffer->data());
 
-			FileWriteUtil::Write("ssTextBox.txt", &bufferContents);
+			FileWriteUtil::Write("STOCK_SYMBOLS.txt", &stockSymbols);
 		})
 	};
 
