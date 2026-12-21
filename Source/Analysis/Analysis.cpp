@@ -1,9 +1,10 @@
 #include "Analysis.h"
-#include <vector>
 #include "Utility/CurlUtil.h"
-#include <iostream>
 #include "Utility/JsonUtil.h"
+#include "Utility/GeneralUtil.h"
+#include <iostream>
 #include <chrono>
+#include <vector>
 
 namespace Analysis {
 	const std::string FMP_PREFIX = "https://financialmodelingprep.com/stable/";
@@ -13,30 +14,29 @@ namespace Analysis {
 		return FMP_PREFIX + endpoint + API_KEY_ENDING;
 	}
 
-	void Analyze() {
-		std::string applHistory = GetFmpUrl("historical-price-eod/full?symbol=AAPL");
+	void Analyze(const char* symbolsText) {
+		const std::string SYMBOLS_TEXT_STR(symbolsText);
+		const std::vector<std::string> SYMBOLS(GeneralUtil::split(&SYMBOLS_TEXT_STR, '\n'));
+		
+		const std::string FMP_ENDPOINT("historical-price-eod/full?symbol=");
 
-		const std::string* pData = CurlUtil::GetDataPointer();
+		for(int i = 0; i < SYMBOLS.size(); ++i) {
+			CurlUtil::ClearData();
 
-		auto start = std::chrono::system_clock::now();
+			const std::string UNIQUE = FMP_ENDPOINT + SYMBOLS[i];
+			const std::string URL = GetFmpUrl(UNIQUE.c_str());
+			CurlUtil::CurlFromUrl(URL.c_str());
 
-		CurlUtil::CurlFromUrl(applHistory.c_str());
-
-		auto end = std::chrono::system_clock::now();
-		double seconds = std::chrono::duration<double>(end - start).count();
-		std::cout << "------------------------------\n";
-		std::cout << seconds << "s\n";
-		std::cout << "------------------------------\n";
-
-		Json::Value root = JsonUtil::GetRoot(pData);
-
-		double thirtyDaySum = 0.0;
-		for(int i = 0; i < 5; ++i) {
-			thirtyDaySum += root[i]["close"].asDouble();
+			const Json::Value ROOT = JsonUtil::GetRoot(CurlUtil::GetDataPointer());
+			
+			double thirtyDaySum = 0.0;
+			for(int i = 0; i < 5; ++i) {
+				thirtyDaySum += ROOT[i]["close"].asDouble();
+			}
+			std::cout << "------------------------------\n";
+			std::cout << SYMBOLS[i] << ": " << thirtyDaySum / 5 << '\n';
+			std::cout << "------------------------------\n";
 		}
-		std::cout << "------------------------------\n";
-		std::cout << thirtyDaySum / 5 << '\n';
-		std::cout << "------------------------------\n";
 
 		// market cap >= 10B
 		// 30 day moving average >= price

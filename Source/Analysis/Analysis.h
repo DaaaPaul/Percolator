@@ -1,7 +1,7 @@
 #pragma once
 
-#include <string>
+#include <vector>
 
 namespace Analysis {
-	void Analyze();
+	void Analyze(const char* symbolsText);
 }

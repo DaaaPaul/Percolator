@@ -82,6 +82,7 @@ set(PERCOLATOR_SOURCE
 	Source/Utility/FileWriteUtil.h
 	Source/Utility/FileReadUtil.cpp
 	Source/Utility/FileReadUtil.h
+	Source/Utility/GeneralUtil.cpp
 	Source/Utility/GeneralUtil.h
 	Source/Utility/JsonUtil.cpp
 	Source/Utility/JsonUtil.h

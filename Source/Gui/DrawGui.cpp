@@ -7,11 +7,14 @@
 #include "Vulkan/Managers/VulkanSwapchainManager.h"
 #include "Utility/VulkanUtil.h"
 #include "DrawGuiTools.h"
+#include "Utility/FileWriteUtil.h"
+#include "Analysis/Analysis.h"
 #include <iostream>
 #include <vector>
-#include "Utility/FileWriteUtil.h"
 
 namespace DrawGui {
+	constexpr const char* STOCK_SYMBOLS_SAVE = "STOCK_SYMBOLS.txt";
+	
 	const std::vector<DrawGuiTools::TextBox> TEXT_BOXES{
 		DrawGuiTools::TextBox([](std::vector<char> *const pBuffer) -> void {
 			ImGui::Begin("Percolator");
@@ -21,7 +24,7 @@ namespace DrawGui {
 
 			ImGui::End();
 		}, 128),
-		DrawGuiTools::TextBox("STOCK_SYMBOLS.txt",
+		DrawGuiTools::TextBox(STOCK_SYMBOLS_SAVE,
 		[](std::vector<char> *const pBuffer) -> void {
 			ImGui::Begin("Stock Symbols");
 
@@ -30,9 +33,10 @@ namespace DrawGui {
 			ImGui::End();
 		}, 128,
 		[](std::vector<char> *const pBuffer) -> void {
-			std::string stockSymbols(pBuffer->data());
+			Analysis::Analyze(pBuffer->data());
 
-			FileWriteUtil::Write("STOCK_SYMBOLS.txt", &stockSymbols);
+			std::string stockSymbols(pBuffer->data());
+			FileWriteUtil::Write(STOCK_SYMBOLS_SAVE, &stockSymbols);
 		})
 	};
 

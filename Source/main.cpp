@@ -32,8 +32,6 @@ int main() {
 	EngineSync::Init();
 	EngineCommandBuffers::Init();
 
-	Analysis::Analyze();
-
 	Engine::Run();
 
 	// Cleanup
